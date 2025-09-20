@@ -3,24 +3,24 @@
 PII Cloak - Mask personally identifiable information in PDF documents
 
 Usage:
-    pii-cloak mask --infile=<path> --output-format=<format> --outdir=<dir> [--strategy=<strategy>]
+    pii-cloak mask --infile=<path> --outdir=<dir> [--strategy=<strategy>]
     pii-cloak -h | --help
     pii-cloak --version
 
 Options:
     -h --help                   Show this screen
     --version                   Show version
-    --infile=<path>            Path to the input PDF file
-    --output-format=<format>    Output format (currently only 'markdown' is supported)
-    --outdir=<dir>             Directory to save output files
+    --infile=<path>             Path to the input PDF file
+    --outdir=<dir>              Directory to save output files
     --strategy=<strategy>       Masking strategy: 'redact' (default) or 'replace' [default: redact]
 
 Examples:
-    pii-cloak mask --infile data/pdf/email.pdf --output-format markdown --outdir data/md/
-    pii-cloak mask --infile data/pdf/email.pdf --output-format markdown --outdir data/md/ --strategy replace
+    pii-cloak mask --infile data/pdf/email.pdf --outdir data/md/
+    pii-cloak mask --infile data/pdf/email.pdf --outdir data/md/ --strategy replace
 """
 
 import os
+import sys
 import json
 from pathlib import Path
 from docopt import docopt
@@ -31,7 +31,76 @@ from cloakpivot.core.strategies import Strategy, StrategyKind
 
 __version__ = "0.1.0"
 
-def process_pdf(infile, output_format, outdir, strategy="redact"):
+def build_policy(strategy: str) -> MaskingPolicy:
+    """Return a MaskingPolicy for 'redact' or 'replace'."""
+    if strategy == "replace":
+        return MaskingPolicy(
+            default_strategy=Strategy(
+                kind=StrategyKind.SURROGATE,
+                parameters={"seed": "testcloak-consistent"},
+            ),
+            seed="testcloak-consistent",
+        )
+
+    # 'redact' default + entity overrides
+    tmpl = Strategy(kind=StrategyKind.TEMPLATE, parameters={"template": "[REDACTED]"})
+    policy = MaskingPolicy(default_strategy=tmpl)
+
+    entity_templates = {
+        "EMAIL_ADDRESS": "[EMAIL]",
+        "PERSON": "[NAME]",
+        "DATE_TIME": "[DATE]",
+        "PHONE_NUMBER": "[PHONE]",
+        "LOCATION": "[LOCATION]",
+        "CREDIT_CARD": "[CARD-****]",
+    }
+    for label, token in entity_templates.items():
+        policy = policy.with_entity_strategy(
+            label,
+            Strategy(kind=StrategyKind.TEMPLATE, parameters={"template": token}),
+        )
+    return policy
+
+def render_markdown(doc, *, title: str, entities_found: int, entities_masked: int) -> str:
+    """Return markdown for a Docling-like document, with graceful fallback."""
+    if hasattr(doc, "export_to_markdown"):
+        md = doc.export_to_markdown()
+        if md:
+            return md
+
+    # Fallback: simple stitched markdown
+    parts = [f"# {title}", "", f"**Entities Found:** {entities_found}", f"**Entities Masked:** {entities_masked}", ""]
+    if getattr(doc, "texts", None):
+        for t in doc.texts:
+            txt = getattr(t, "text", "")
+            if txt:
+                parts.append(txt)
+                parts.append("")
+    if getattr(doc, "tables", None):
+        for tbl in doc.tables:
+            if hasattr(tbl, "to_markdown"):
+                parts.append(tbl.to_markdown())
+                parts.append("")
+    return "\n".join(parts).strip() + "\n"
+
+def make_paths(base: str, outdir: Path, strategy: str):
+    """Return (unmasked_md, masked_md, cloakmap_json) paths with strategy suffixing."""
+    suffix = ".replace" if strategy == "replace" else ""
+    return (
+        outdir / f"{base}.unmasked.md",
+        outdir / f"{base}.masked{suffix}.md",
+        outdir / f"{base}.cloakmap{suffix}.json",
+    )
+
+def write_text(path: Path, content: str) -> None:
+    """Write UTF-8 text to a file."""
+    path.write_text(content, encoding="utf-8")
+
+def write_json(path: Path, payload: dict) -> None:
+    """Write pretty JSON to a file."""
+    path.write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
+
+def process_pdf(infile, outdir, strategy="redact"):
     """Process a PDF file to detect and mask PII."""
 
     infile_path = Path(infile)
@@ -41,8 +110,6 @@ def process_pdf(infile, output_format, outdir, strategy="redact"):
     if not infile_path.suffix.lower() == '.pdf':
         raise ValueError(f"Input file must be a PDF: {infile}")
 
-    if output_format.lower() != 'markdown':
-        raise ValueError(f"Unsupported output format: {output_format}. Only 'markdown' is currently supported.")
 
     outdir_path = Path(outdir)
     outdir_path.mkdir(parents=True, exist_ok=True)
@@ -61,114 +128,42 @@ def process_pdf(infile, output_format, outdir, strategy="redact"):
 
     print("\n2. Detecting and masking PII...")
 
-    # Configure masking policy based on strategy
-    if strategy == "replace":
-        # Use surrogate strategy for realistic fake data
-        policy = MaskingPolicy(
-            default_strategy=Strategy(
-                kind=StrategyKind.SURROGATE,
-                parameters={"seed": "testcloak-consistent"}  # Seed goes in parameters
-            ),
-            seed="testcloak-consistent"  # For reproducibility
-        )
-        cloak_engine = CloakEngine(default_policy=policy)
-    else:
-        # Default redact strategy with static placeholders
-        policy = MaskingPolicy(
-            default_strategy=Strategy(
-                kind=StrategyKind.TEMPLATE,
-                parameters={"template": "[REDACTED]"}
-            )
-        )
-        # Configure specific entity templates
-        policy = policy.with_entity_strategy("EMAIL_ADDRESS",
-            Strategy(kind=StrategyKind.TEMPLATE, parameters={"template": "[EMAIL]"}))
-        policy = policy.with_entity_strategy("PERSON",
-            Strategy(kind=StrategyKind.TEMPLATE, parameters={"template": "[NAME]"}))
-        policy = policy.with_entity_strategy("DATE_TIME",
-            Strategy(kind=StrategyKind.TEMPLATE, parameters={"template": "[DATE]"}))
-        policy = policy.with_entity_strategy("PHONE_NUMBER",
-            Strategy(kind=StrategyKind.TEMPLATE, parameters={"template": "[PHONE]"}))
-        policy = policy.with_entity_strategy("LOCATION",
-            Strategy(kind=StrategyKind.TEMPLATE, parameters={"template": "[LOCATION]"}))
-        policy = policy.with_entity_strategy("CREDIT_CARD",
-            Strategy(kind=StrategyKind.TEMPLATE, parameters={"template": "[CARD-****]"}))
-
-        cloak_engine = CloakEngine(default_policy=policy)
-
+    policy = build_policy(strategy)
+    cloak_engine = CloakEngine(default_policy=policy)
     mask_result = cloak_engine.mask_document(docling_doc)
 
-    entities_found = mask_result.entities_found
-    entities_masked = mask_result.entities_masked
-    print(f"   ✓ Found {entities_found} PII entities")
-    print(f"   ✓ Masked {entities_masked} entities")
-
-    masked_doc = mask_result.document
-    cloakmap = mask_result.cloakmap
+    print(f"   ✓ Found {mask_result.entities_found} PII entities")
+    print(f"   ✓ Masked {mask_result.entities_masked} entities")
 
     print("\n3. Exporting documents to markdown...")
 
-    unmasked_md = docling_doc.export_to_markdown()
-    unmasked_path = outdir_path / f"{base_name}.unmasked.md"
-    with open(unmasked_path, 'w') as f:
-        f.write(unmasked_md)
+    unmasked_md = render_markdown(
+        docling_doc,
+        title="Unmasked Document",
+        entities_found=mask_result.entities_found,
+        entities_masked=mask_result.entities_masked,
+    )
+    masked_md = render_markdown(
+        mask_result.document,
+        title=f"Masked Document (Strategy: {strategy})",
+        entities_found=mask_result.entities_found,
+        entities_masked=mask_result.entities_masked,
+    )
+
+    unmasked_path, masked_path, cloakmap_path = make_paths(base_name, outdir_path, strategy)
+    write_text(unmasked_path, unmasked_md)
+    write_text(masked_path, masked_md)
     print(f"   ✓ Saved unmasked document: {unmasked_path}")
-
-    if masked_doc and hasattr(masked_doc, 'export_to_markdown'):
-        masked_md = masked_doc.export_to_markdown()
-
-        # If export is empty, try alternative approach
-        if not masked_md and hasattr(masked_doc, 'texts') and masked_doc.texts:
-            masked_md = f"# Masked Document (Strategy: {strategy})\n\n"
-            masked_md += f"**Entities Found:** {entities_found}\n"
-            masked_md += f"**Entities Masked:** {entities_masked}\n\n"
-
-            for text_item in masked_doc.texts:
-                if hasattr(text_item, 'text'):
-                    masked_md += text_item.text + "\n\n"
-
-            # Add table if exists
-            if hasattr(masked_doc, 'tables') and masked_doc.tables:
-                for table in masked_doc.tables:
-                    if hasattr(table, 'to_markdown'):
-                        masked_md += "\n" + table.to_markdown() + "\n"
-    else:
-        masked_md = f"# Masked Document (Strategy: {strategy})\n\n"
-        masked_md += f"**Entities Found:** {entities_found}\n"
-        masked_md += f"**Entities Masked:** {entities_masked}\n\n"
-        masked_md += "*Masked document export not available*\n"
-
-    # Create strategy-specific filename if not default
-    if strategy == "replace":
-        masked_path = outdir_path / f"{base_name}.masked.replace.md"
-    else:
-        masked_path = outdir_path / f"{base_name}.masked.md"
-    with open(masked_path, 'w') as f:
-        f.write(masked_md)
     print(f"   ✓ Saved masked document: {masked_path}")
 
-    # Create strategy-specific cloakmap filename if not default
-    if strategy == "replace":
-        cloakmap_path = outdir_path / f"{base_name}.cloakmap.replace.json"
-    else:
-        cloakmap_path = outdir_path / f"{base_name}.cloakmap.json"
-    if cloakmap:
-        try:
-            if hasattr(cloakmap, 'to_dict'):
-                cloakmap_dict = cloakmap.to_dict()
-            elif hasattr(cloakmap, '__dict__'):
-                cloakmap_dict = vars(cloakmap)
-            else:
-                cloakmap_dict = {
-                    "entities_found": entities_found,
-                    "entities_masked": entities_masked
-                }
-
-            with open(cloakmap_path, 'w') as f:
-                json.dump(cloakmap_dict, f, indent=2, default=str)
-            print(f"   ✓ Saved cloakmap: {cloakmap_path}")
-        except Exception as e:
-            print(f"   ⚠ Could not save cloakmap: {e}")
+    cloakmap_obj = mask_result.cloakmap
+    cloakmap_dict = (
+        cloakmap_obj.to_dict() if hasattr(cloakmap_obj, "to_dict")
+        else vars(cloakmap_obj) if hasattr(cloakmap_obj, "__dict__")
+        else {"entities_found": mask_result.entities_found, "entities_masked": mask_result.entities_masked}
+    )
+    write_json(cloakmap_path, cloakmap_dict)
+    print(f"   ✓ Saved cloakmap: {cloakmap_path}")
 
     print(f"\n✅ Processing complete!")
     print(f"   Output files:")
@@ -190,7 +185,6 @@ def main():
 
             process_pdf(
                 infile=arguments['--infile'],
-                output_format=arguments['--output-format'],
                 outdir=arguments['--outdir'],
                 strategy=strategy
             )
@@ -201,4 +195,4 @@ def main():
     return 0
 
 if __name__ == '__main__':
-    exit(main())
+    sys.exit(main())
