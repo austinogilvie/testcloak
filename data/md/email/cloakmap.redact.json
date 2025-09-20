@@ -1,0 +1,337 @@
+{
+  "version": "2.0",
+  "doc_id": "email",
+  "doc_hash": "1fb80276a738778e07ce293452b5bda085018cffd066e77c35582fff3b02f1bb",
+  "anchors": [
+    {
+      "node_id": "#/texts/21",
+      "start": 564,
+      "end": 570,
+      "entity_type": "DATE_TIME",
+      "confidence": 0.85,
+      "masked_value": "[DATE]",
+      "replacement_id": "repl_de7779e43535",
+      "original_checksum": "78eade07fad9fd2db5199c16a34edf622516edaccee677360572352705fd7d03",
+      "checksum_salt": "MubuxdEwpSA=",
+      "strategy_used": "template",
+      "timestamp": "2025-09-20T19:02:13.943154+00:00",
+      "metadata": {
+        "original_text": "1958-04-21",
+        "presidio_operator": "template"
+      }
+    },
+    {
+      "node_id": "#/texts/18",
+      "start": 535,
+      "end": 541,
+      "entity_type": "DATE_TIME",
+      "confidence": 0.85,
+      "masked_value": "[DATE]",
+      "replacement_id": "repl_9d7b20a526dd",
+      "original_checksum": "4c05391ac25df5a90e6966ae8bd98261c7bc5d9cee639255154741b6d3c74624",
+      "checksum_salt": "3eHdI19PuIA=",
+      "strategy_used": "template",
+      "timestamp": "2025-09-20T19:02:13.943189+00:00",
+      "metadata": {
+        "original_text": "1944-12-22",
+        "presidio_operator": "template"
+      }
+    },
+    {
+      "node_id": "#/texts/15",
+      "start": 507,
+      "end": 513,
+      "entity_type": "DATE_TIME",
+      "confidence": 0.85,
+      "masked_value": "[DATE]",
+      "replacement_id": "repl_c7425eb7b78c",
+      "original_checksum": "b475331bc1ff2f0ae7c558ba5e74f2f1af680c08fa154d3e9bc79d1ccddaf9e0",
+      "checksum_salt": "e63opc4JErM=",
+      "strategy_used": "template",
+      "timestamp": "2025-09-20T19:02:13.943207+00:00",
+      "metadata": {
+        "original_text": "1958-04-21\n\nBorden\n\nAshley",
+        "presidio_operator": "template"
+      }
+    },
+    {
+      "node_id": "#/texts/9",
+      "start": 429,
+      "end": 435,
+      "entity_type": "DATE_TIME",
+      "confidence": 0.85,
+      "masked_value": "[DATE]",
+      "replacement_id": "repl_b0a5c5d24513",
+      "original_checksum": "3d119d906c46654ac88812c70c80ce625e4c8d2c7a78e7c8a763e382fb07d86a",
+      "checksum_salt": "EPZOsNklmHI=",
+      "strategy_used": "template",
+      "timestamp": "2025-09-20T19:02:13.943223+00:00",
+      "metadata": {
+        "original_text": "3 birthdays",
+        "presidio_operator": "template"
+      }
+    },
+    {
+      "node_id": "#/texts/5",
+      "start": 236,
+      "end": 242,
+      "entity_type": "PERSON",
+      "confidence": 0.85,
+      "masked_value": "[NAME]",
+      "replacement_id": "repl_2799f8c117d6",
+      "original_checksum": "4d09e183372b2912f1f072824e13cf64e027a4b3d43b33b873343eeae7f1f04f",
+      "checksum_salt": "bEi04hS05yQ=",
+      "strategy_used": "template",
+      "timestamp": "2025-09-20T19:02:13.943237+00:00",
+      "metadata": {
+        "original_text": "Julian",
+        "presidio_operator": "template"
+      }
+    },
+    {
+      "node_id": "#/texts/4",
+      "start": 209,
+      "end": 216,
+      "entity_type": "EMAIL_ADDRESS",
+      "confidence": 1.0,
+      "masked_value": "[EMAIL]",
+      "replacement_id": "repl_c54746fc6149",
+      "original_checksum": "c7d8cac8e705fe574e1c356723706b0d3a0776556290d0d03c957841a9c7276d",
+      "checksum_salt": "ggvsO7TICIQ=",
+      "strategy_used": "template",
+      "timestamp": "2025-09-20T19:02:13.943251+00:00",
+      "metadata": {
+        "original_text": "jmargaret@company.com",
+        "presidio_operator": "template"
+      }
+    },
+    {
+      "node_id": "#/texts/4",
+      "start": 192,
+      "end": 198,
+      "entity_type": "PERSON",
+      "confidence": 0.85,
+      "masked_value": "[NAME]",
+      "replacement_id": "repl_4a78de5608bf",
+      "original_checksum": "0f89c02dce1f4581346931aed2f942c0bf80ce0f020a41d2f37cdf933bcd5383",
+      "checksum_salt": "kAsflmc0U/8=",
+      "strategy_used": "template",
+      "timestamp": "2025-09-20T19:02:13.943271+00:00",
+      "metadata": {
+        "original_text": "Julian Margaret",
+        "presidio_operator": "template"
+      }
+    },
+    {
+      "node_id": "#/texts/2",
+      "start": 123,
+      "end": 129,
+      "entity_type": "DATE_TIME",
+      "confidence": 0.85,
+      "masked_value": "[DATE]",
+      "replacement_id": "repl_4758991300c4",
+      "original_checksum": "bbf99e3fc8bc2545177750f2bbd500db3694d172b2138420668c0e49cf04a82a",
+      "checksum_salt": "LddAM0ecISs=",
+      "strategy_used": "template",
+      "timestamp": "2025-09-20T19:02:13.943297+00:00",
+      "metadata": {
+        "original_text": "12:19 PM EDT",
+        "presidio_operator": "template"
+      }
+    },
+    {
+      "node_id": "#/texts/2",
+      "start": 94,
+      "end": 100,
+      "entity_type": "DATE_TIME",
+      "confidence": 0.85,
+      "masked_value": "[DATE]",
+      "replacement_id": "repl_eb74bcdee8c0",
+      "original_checksum": "0d3f2500b2aca4bdcab6587bb7413a9ffd39410bc681da3265eef63879df8600",
+      "checksum_salt": "80rbB3j0C9Q=",
+      "strategy_used": "template",
+      "timestamp": "2025-09-20T19:02:13.943312+00:00",
+      "metadata": {
+        "original_text": "Tuesday, September 2 2025",
+        "presidio_operator": "template"
+      }
+    },
+    {
+      "node_id": "#/texts/1",
+      "start": 66,
+      "end": 73,
+      "entity_type": "EMAIL_ADDRESS",
+      "confidence": 1.0,
+      "masked_value": "[EMAIL]",
+      "replacement_id": "repl_220910c9cd5f",
+      "original_checksum": "5897d31315eb0d447497bed2eca66d3148a06caebce98fb44ec45aded450b579",
+      "checksum_salt": "Wm4hNk63UnA=",
+      "strategy_used": "template",
+      "timestamp": "2025-09-20T19:02:13.943325+00:00",
+      "metadata": {
+        "original_text": "cameron@example.com",
+        "presidio_operator": "template"
+      }
+    },
+    {
+      "node_id": "#/texts/1",
+      "start": 47,
+      "end": 53,
+      "entity_type": "PERSON",
+      "confidence": 0.85,
+      "masked_value": "[NAME]",
+      "replacement_id": "repl_2d1cb08f593d",
+      "original_checksum": "ef18525521a7c22ddac578276a01ad42f2b7611302433e1a3e1f56ccfe86f46f",
+      "checksum_salt": "ayEadps44Qo=",
+      "strategy_used": "template",
+      "timestamp": "2025-09-20T19:02:13.943338+00:00",
+      "metadata": {
+        "original_text": "Cameron MacIntyre",
+        "presidio_operator": "template"
+      }
+    }
+  ],
+  "policy_snapshot": {
+    "default_strategy": {
+      "kind": "template",
+      "parameters": {
+        "template": "[REDACTED]"
+      }
+    },
+    "per_entity": {
+      "EMAIL_ADDRESS": {
+        "kind": "template",
+        "parameters": {
+          "template": "[EMAIL]"
+        }
+      },
+      "PERSON": {
+        "kind": "template",
+        "parameters": {
+          "template": "[NAME]"
+        }
+      },
+      "DATE_TIME": {
+        "kind": "template",
+        "parameters": {
+          "template": "[DATE]"
+        }
+      },
+      "PHONE_NUMBER": {
+        "kind": "template",
+        "parameters": {
+          "template": "[PHONE]"
+        }
+      },
+      "LOCATION": {
+        "kind": "template",
+        "parameters": {
+          "template": "[LOCATION]"
+        }
+      },
+      "CREDIT_CARD": {
+        "kind": "template",
+        "parameters": {
+          "template": "[CARD-****]"
+        }
+      }
+    },
+    "thresholds": {},
+    "locale": "en",
+    "seed": null,
+    "allow_list": [],
+    "deny_list": [],
+    "context_rules": {},
+    "min_entity_length": 1,
+    "privacy_level": "medium"
+  },
+  "crypto": null,
+  "signature": null,
+  "created_at": "2025-09-20T19:02:13.943780+00:00",
+  "metadata": {},
+  "presidio_metadata": {
+    "operator_results": [
+      {
+        "entity_type": "DATE_TIME",
+        "start": 564,
+        "end": 574,
+        "operator": "template",
+        "text": "[DATE]"
+      },
+      {
+        "entity_type": "DATE_TIME",
+        "start": 535,
+        "end": 545,
+        "operator": "template",
+        "text": "[DATE]"
+      },
+      {
+        "entity_type": "DATE_TIME",
+        "start": 507,
+        "end": 533,
+        "operator": "template",
+        "text": "[DATE]"
+      },
+      {
+        "entity_type": "DATE_TIME",
+        "start": 429,
+        "end": 440,
+        "operator": "template",
+        "text": "[DATE]"
+      },
+      {
+        "entity_type": "PERSON",
+        "start": 236,
+        "end": 242,
+        "operator": "template",
+        "text": "[NAME]"
+      },
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "start": 209,
+        "end": 230,
+        "operator": "template",
+        "text": "[EMAIL]"
+      },
+      {
+        "entity_type": "PERSON",
+        "start": 192,
+        "end": 207,
+        "operator": "template",
+        "text": "[NAME]"
+      },
+      {
+        "entity_type": "DATE_TIME",
+        "start": 123,
+        "end": 135,
+        "operator": "template",
+        "text": "[DATE]"
+      },
+      {
+        "entity_type": "DATE_TIME",
+        "start": 94,
+        "end": 119,
+        "operator": "template",
+        "text": "[DATE]"
+      },
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "start": 66,
+        "end": 85,
+        "operator": "template",
+        "text": "[EMAIL]"
+      },
+      {
+        "entity_type": "PERSON",
+        "start": 47,
+        "end": 64,
+        "operator": "template",
+        "text": "[NAME]"
+      }
+    ],
+    "reversible_operators": [
+      "replace"
+    ],
+    "engine_version": "2.x.x"
+  }
+}
