@@ -46,4 +46,3 @@ Green
 Marjorie
 
 [DATE]
-
