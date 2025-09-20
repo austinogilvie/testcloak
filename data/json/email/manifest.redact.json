@@ -1,0 +1,15 @@
+{
+  "tool": "pii-cloak",
+  "version": "0.1.0",
+  "input_pdf": "data/pdf/email.pdf",
+  "strategy": "redact",
+  "counts": {
+    "entities_found": 11,
+    "entities_masked": 11
+  },
+  "artifacts": {
+    "unmasked_md": "unmasked.md",
+    "masked_md": "masked.redact.md",
+    "cloakmap_json": "cloakmap.redact.json"
+  }
+}

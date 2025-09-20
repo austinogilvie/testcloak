@@ -89,4 +89,5 @@ dmypy.json
 
 # Local data (but keep directory structure)
 data/md/test/
-*.cloakmap.json
+*.cloakmap.jsontmp/
+tmp/

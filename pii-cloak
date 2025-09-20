@@ -23,6 +23,7 @@ import os
 import sys
 import json
 from pathlib import Path
+from typing import Tuple, Dict
 from docopt import docopt
 from docling.document_converter import DocumentConverter
 from cloakpivot import CloakEngine
@@ -83,14 +84,23 @@ def render_markdown(doc, *, title: str, entities_found: int, entities_masked: in
                 parts.append("")
     return "\n".join(parts).strip() + "\n"
 
-def make_paths(base: str, outdir: Path, strategy: str):
-    """Return (unmasked_md, masked_md, cloakmap_json) paths with strategy suffixing."""
-    suffix = ".replace" if strategy == "replace" else ""
-    return (
-        outdir / f"{base}.unmasked.md",
-        outdir / f"{base}.masked{suffix}.md",
-        outdir / f"{base}.cloakmap{suffix}.json",
-    )
+def build_output_paths(outdir: Path, infile: Path, strategy: str
+                       ) -> Tuple[Path, Path, Path, Path]:
+    """Return (base_dir, unmasked_md, masked_md, cloakmap_json).
+
+    base_dir: <outdir>/<input_base>/
+    Filenames:
+      - unmasked.md
+      - masked.<strategy>.md
+      - cloakmap.<strategy>.json
+    """
+    base_dir = outdir / infile.stem
+    base_dir.mkdir(parents=True, exist_ok=True)
+
+    unmasked_md = base_dir / "unmasked.md"
+    masked_md = base_dir / f"masked.{strategy}.md"
+    cloakmap_json = base_dir / f"cloakmap.{strategy}.json"
+    return base_dir, unmasked_md, masked_md, cloakmap_json
 
 def write_text(path: Path, content: str) -> None:
     """Write UTF-8 text to a file."""
@@ -99,6 +109,24 @@ def write_text(path: Path, content: str) -> None:
 def write_json(path: Path, payload: dict) -> None:
     """Write pretty JSON to a file."""
     path.write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
+
+def write_manifest(path: Path, *, infile: Path, strategy: str,
+                   unmasked: Path, masked: Path, cloakmap: Path,
+                   entities_found: int, entities_masked: int, version: str) -> None:
+    """Write a minimal manifest that points to the latest outputs."""
+    payload: Dict[str, object] = {
+        "tool": "pii-cloak",
+        "version": version,
+        "input_pdf": str(infile),
+        "strategy": strategy,
+        "counts": {"entities_found": entities_found, "entities_masked": entities_masked},
+        "artifacts": {
+            "unmasked_md": str(unmasked.name),
+            "masked_md": str(masked.name),
+            "cloakmap_json": str(cloakmap.name),
+        },
+    }
+    path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
 def process_pdf(infile, outdir, strategy="redact"):
     """Process a PDF file to detect and mask PII."""
@@ -150,7 +178,9 @@ def process_pdf(infile, outdir, strategy="redact"):
         entities_masked=mask_result.entities_masked,
     )
 
-    unmasked_path, masked_path, cloakmap_path = make_paths(base_name, outdir_path, strategy)
+    base_dir, unmasked_path, masked_path, cloakmap_path = build_output_paths(
+        outdir_path, infile_path, strategy
+    )
     write_text(unmasked_path, unmasked_md)
     write_text(masked_path, masked_md)
     print(f"   ✓ Saved unmasked document: {unmasked_path}")
@@ -165,12 +195,27 @@ def process_pdf(infile, outdir, strategy="redact"):
     write_json(cloakmap_path, cloakmap_dict)
     print(f"   ✓ Saved cloakmap: {cloakmap_path}")
 
+    # Write manifest
+    manifest_path = base_dir / f"manifest.{strategy}.json"
+    write_manifest(
+        manifest_path,
+        infile=infile_path,
+        strategy=strategy,
+        unmasked=unmasked_path,
+        masked=masked_path,
+        cloakmap=cloakmap_path,
+        entities_found=mask_result.entities_found,
+        entities_masked=mask_result.entities_masked,
+        version=__version__,
+    )
+    print(f"   ✓ Saved manifest: {manifest_path}")
+
     print(f"\n✅ Processing complete!")
-    print(f"   Output files:")
-    print(f"   - {unmasked_path}")
-    print(f"   - {masked_path}")
-    if cloakmap_path.exists():
-        print(f"   - {cloakmap_path}")
+    print(f"   Output files in: {base_dir}")
+    print(f"   - {unmasked_path.name}")
+    print(f"   - {masked_path.name}")
+    print(f"   - {cloakmap_path.name}")
+    print(f"   - {manifest_path.name}")
 
 def main():
     """Main entry point for the CLI."""
