@@ -196,8 +196,9 @@ def process_pdf(infile, outdir, strategy="redact"):
     print(f"   ✓ Saved cloakmap: {cloakmap_path}")
 
     # Write manifest
+    manifest_path = base_dir / f"manifest.{strategy}.json"
     write_manifest(
-        base_dir / "manifest.json",
+        manifest_path,
         infile=infile_path,
         strategy=strategy,
         unmasked=unmasked_path,
@@ -207,14 +208,14 @@ def process_pdf(infile, outdir, strategy="redact"):
         entities_masked=mask_result.entities_masked,
         version=__version__,
     )
-    print(f"   ✓ Saved manifest: {base_dir / 'manifest.json'}")
+    print(f"   ✓ Saved manifest: {manifest_path}")
 
     print(f"\n✅ Processing complete!")
     print(f"   Output files in: {base_dir}")
     print(f"   - {unmasked_path.name}")
     print(f"   - {masked_path.name}")
     print(f"   - {cloakmap_path.name}")
-    print(f"   - manifest.json")
+    print(f"   - {manifest_path.name}")
 
 def main():
     """Main entry point for the CLI."""
