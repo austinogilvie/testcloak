@@ -1,0 +1,298 @@
+{
+  "version": "2.0",
+  "doc_id": "email",
+  "doc_hash": "1fb80276a738778e07ce293452b5bda085018cffd066e77c35582fff3b02f1bb",
+  "anchors": [
+    {
+      "node_id": "#/texts/21",
+      "start": 564,
+      "end": 574,
+      "entity_type": "DATE_TIME",
+      "confidence": 0.85,
+      "masked_value": "4590-94-24",
+      "replacement_id": "repl_000fc8a36021",
+      "original_checksum": "3863d9f7d23e59ba153a7ea4676be6c31f16fa4b448f237700e57d52abc3c9f5",
+      "checksum_salt": "BiaZTAYafWU=",
+      "strategy_used": "surrogate",
+      "timestamp": "2025-09-20T19:12:19.003278+00:00",
+      "metadata": {
+        "original_text": "1958-04-21",
+        "presidio_operator": "surrogate"
+      }
+    },
+    {
+      "node_id": "#/texts/18",
+      "start": 535,
+      "end": 545,
+      "entity_type": "DATE_TIME",
+      "confidence": 0.85,
+      "masked_value": "1338-90-33",
+      "replacement_id": "repl_dfa91302260c",
+      "original_checksum": "85f6f68e0e132aee132b81c720bcd4793bdf102ac2285be767665da6cf750f88",
+      "checksum_salt": "+5wSX02YfX0=",
+      "strategy_used": "surrogate",
+      "timestamp": "2025-09-20T19:12:19.003296+00:00",
+      "metadata": {
+        "original_text": "1944-12-22",
+        "presidio_operator": "surrogate"
+      }
+    },
+    {
+      "node_id": "#/texts/15",
+      "start": 507,
+      "end": 533,
+      "entity_type": "DATE_TIME",
+      "confidence": 0.85,
+      "masked_value": "1620-73-81\n\nLvrsoj\n\nJgvzcy",
+      "replacement_id": "repl_ef1891bd51f8",
+      "original_checksum": "82adaac83f2dfc1cdb41ca31123e1024bb060be44d0212aca42279413ae9b307",
+      "checksum_salt": "m+nElRYc2oc=",
+      "strategy_used": "surrogate",
+      "timestamp": "2025-09-20T19:12:19.003308+00:00",
+      "metadata": {
+        "original_text": "1958-04-21\n\nBorden\n\nAshley",
+        "presidio_operator": "surrogate"
+      }
+    },
+    {
+      "node_id": "#/texts/9",
+      "start": 429,
+      "end": 440,
+      "entity_type": "DATE_TIME",
+      "confidence": 0.85,
+      "masked_value": "1 janvpacsa",
+      "replacement_id": "repl_e00c1a316f6e",
+      "original_checksum": "f9d0b9b3ef178dcd28cfcc385f20aaa7cb97a6d68500be2c931b80a604e71ca7",
+      "checksum_salt": "c5mo4w1QLGs=",
+      "strategy_used": "surrogate",
+      "timestamp": "2025-09-20T19:12:19.003317+00:00",
+      "metadata": {
+        "original_text": "3 birthdays",
+        "presidio_operator": "surrogate"
+      }
+    },
+    {
+      "node_id": "#/texts/5",
+      "start": 236,
+      "end": 242,
+      "entity_type": "PERSON",
+      "confidence": 0.85,
+      "masked_value": "Morgan",
+      "replacement_id": "repl_69623d9fb5ba",
+      "original_checksum": "7bccdf8fc8b478d7c03c7e1c0d41d18871042a2527024d3716afaf9fc04f46fc",
+      "checksum_salt": "HixuDDBumk8=",
+      "strategy_used": "surrogate",
+      "timestamp": "2025-09-20T19:12:19.003327+00:00",
+      "metadata": {
+        "original_text": "Julian",
+        "presidio_operator": "surrogate"
+      }
+    },
+    {
+      "node_id": "#/texts/4",
+      "start": 209,
+      "end": 230,
+      "entity_type": "EMAIL_ADDRESS",
+      "confidence": 1.0,
+      "masked_value": "ockdnfgbv@example.edu",
+      "replacement_id": "repl_60dd540ef17a",
+      "original_checksum": "49e25e65f34bc723872b1b8a96ee1c48d37c6eaf41775a5414b3e84040526c72",
+      "checksum_salt": "TGFYTQuibiY=",
+      "strategy_used": "surrogate",
+      "timestamp": "2025-09-20T19:12:19.003336+00:00",
+      "metadata": {
+        "original_text": "jmargaret@company.com",
+        "presidio_operator": "surrogate"
+      }
+    },
+    {
+      "node_id": "#/texts/4",
+      "start": 192,
+      "end": 203,
+      "entity_type": "PERSON",
+      "confidence": 0.85,
+      "masked_value": "Casey Smith",
+      "replacement_id": "repl_8e5148372564",
+      "original_checksum": "455091a4bedc867e4037fbd39898aaff0e7e7cd94d7b0db67d37e5a7d6652b33",
+      "checksum_salt": "wAf3ZijeRkI=",
+      "strategy_used": "surrogate",
+      "timestamp": "2025-09-20T19:12:19.003348+00:00",
+      "metadata": {
+        "original_text": "Julian Margaret",
+        "presidio_operator": "surrogate"
+      }
+    },
+    {
+      "node_id": "#/texts/2",
+      "start": 123,
+      "end": 135,
+      "entity_type": "DATE_TIME",
+      "confidence": 0.85,
+      "masked_value": "05:08 FX TWM",
+      "replacement_id": "repl_ae8f3961f702",
+      "original_checksum": "2039ffba659e4bbef72accc180ac8e2bbd2d66121e8324262cc166a90407462a",
+      "checksum_salt": "HF7YgLuRlOA=",
+      "strategy_used": "surrogate",
+      "timestamp": "2025-09-20T19:12:19.003363+00:00",
+      "metadata": {
+        "original_text": "12:19 PM EDT",
+        "presidio_operator": "surrogate"
+      }
+    },
+    {
+      "node_id": "#/texts/2",
+      "start": 94,
+      "end": 119,
+      "entity_type": "DATE_TIME",
+      "confidence": 0.85,
+      "masked_value": "Rocmrer, Lswkyfoga 3 8938",
+      "replacement_id": "repl_75c06a4aca01",
+      "original_checksum": "f6ee616e9e84d77e1435c904f3639a5678cf4deb041a39c578fa370b1e11bb2a",
+      "checksum_salt": "Jsx6aGyV1yk=",
+      "strategy_used": "surrogate",
+      "timestamp": "2025-09-20T19:12:19.003373+00:00",
+      "metadata": {
+        "original_text": "Tuesday, September 2 2025",
+        "presidio_operator": "surrogate"
+      }
+    },
+    {
+      "node_id": "#/texts/1",
+      "start": 66,
+      "end": 85,
+      "entity_type": "EMAIL_ADDRESS",
+      "confidence": 1.0,
+      "masked_value": "zirjtsp@example.com",
+      "replacement_id": "repl_bf41fcaa559f",
+      "original_checksum": "3c26971a7ca1bc14549a3417e4b6b8eb5c74e1f6e257add8edf4f0c1477f501b",
+      "checksum_salt": "M4CdkcNxx4k=",
+      "strategy_used": "surrogate",
+      "timestamp": "2025-09-20T19:12:19.003381+00:00",
+      "metadata": {
+        "original_text": "cameron@example.com",
+        "presidio_operator": "surrogate"
+      }
+    },
+    {
+      "node_id": "#/texts/1",
+      "start": 47,
+      "end": 58,
+      "entity_type": "PERSON",
+      "confidence": 0.85,
+      "masked_value": "Alex Garcia",
+      "replacement_id": "repl_9f7d9f08a5e5",
+      "original_checksum": "bd77de9fef8ff2ffe34c35c13a7036b071dd41494e005c67d5e4d7cae8bf2155",
+      "checksum_salt": "aRJo6+vIfC4=",
+      "strategy_used": "surrogate",
+      "timestamp": "2025-09-20T19:12:19.003389+00:00",
+      "metadata": {
+        "original_text": "Cameron MacIntyre",
+        "presidio_operator": "surrogate"
+      }
+    }
+  ],
+  "policy_snapshot": {
+    "default_strategy": {
+      "kind": "surrogate",
+      "parameters": {
+        "seed": "testcloak-consistent"
+      }
+    },
+    "per_entity": {},
+    "thresholds": {},
+    "locale": "en",
+    "seed": "testcloak-consistent",
+    "allow_list": [],
+    "deny_list": [],
+    "context_rules": {},
+    "min_entity_length": 1,
+    "privacy_level": "medium"
+  },
+  "crypto": null,
+  "signature": null,
+  "created_at": "2025-09-20T19:12:19.003807+00:00",
+  "metadata": {},
+  "presidio_metadata": {
+    "operator_results": [
+      {
+        "entity_type": "DATE_TIME",
+        "start": 564,
+        "end": 574,
+        "operator": "surrogate",
+        "text": "4590-94-24"
+      },
+      {
+        "entity_type": "DATE_TIME",
+        "start": 535,
+        "end": 545,
+        "operator": "surrogate",
+        "text": "1338-90-33"
+      },
+      {
+        "entity_type": "DATE_TIME",
+        "start": 507,
+        "end": 533,
+        "operator": "surrogate",
+        "text": "1620-73-81\n\nLvrsoj\n\nJgvzcy"
+      },
+      {
+        "entity_type": "DATE_TIME",
+        "start": 429,
+        "end": 440,
+        "operator": "surrogate",
+        "text": "1 janvpacsa"
+      },
+      {
+        "entity_type": "PERSON",
+        "start": 236,
+        "end": 242,
+        "operator": "surrogate",
+        "text": "Morgan"
+      },
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "start": 209,
+        "end": 230,
+        "operator": "surrogate",
+        "text": "ockdnfgbv@example.edu"
+      },
+      {
+        "entity_type": "PERSON",
+        "start": 192,
+        "end": 207,
+        "operator": "surrogate",
+        "text": "Casey Smith"
+      },
+      {
+        "entity_type": "DATE_TIME",
+        "start": 123,
+        "end": 135,
+        "operator": "surrogate",
+        "text": "05:08 FX TWM"
+      },
+      {
+        "entity_type": "DATE_TIME",
+        "start": 94,
+        "end": 119,
+        "operator": "surrogate",
+        "text": "Rocmrer, Lswkyfoga 3 8938"
+      },
+      {
+        "entity_type": "EMAIL_ADDRESS",
+        "start": 66,
+        "end": 85,
+        "operator": "surrogate",
+        "text": "zirjtsp@example.com"
+      },
+      {
+        "entity_type": "PERSON",
+        "start": 47,
+        "end": 64,
+        "operator": "surrogate",
+        "text": "Alex Garcia"
+      }
+    ],
+    "reversible_operators": [],
+    "engine_version": "2.x.x"
+  }
+}
