@@ -1,6 +1,6 @@
 # TestCloak
 
-A simple test repository demonstrating PII masking using [DocPivot](https://github.com/hernamesbarbara/docpivot) and [CloakPivot](https://github.com/hernamesbarbara/cloakpivot) together.
+A simple test repository demonstrating PII masking using [DocPivot](https://github.com/austinogilvie/docpivot) and [CloakPivot](https://github.com/austinogilvie/cloakpivot) together.
 
 ## Overview
 
@@ -185,8 +185,8 @@ The script generates three files per strategy:
 ## Dependencies
 
 - [Docling](https://github.com/DS4SD/docling) - PDF to structured document conversion
-- [DocPivot](https://github.com/hernamesbarbara/docpivot) - Document processing pipeline
-- [CloakPivot](https://github.com/hernamesbarbara/cloakpivot) - PII detection and masking
+- [DocPivot](https://github.com/austinogilvie/docpivot) - Document processing pipeline
+- [CloakPivot](https://github.com/austinogilvie/cloakpivot) - PII detection and masking
 - [Presidio](https://github.com/microsoft/presidio) - PII detection engine (via CloakPivot)
 
 ## Known Issues

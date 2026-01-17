@@ -1,8 +1,18 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "testcloak"
 version = "0.1.0"
-
+requires-python = ">=3.11"
 dependencies = [
-    "cloakpivot @ git+https://github.com/hernamesbarbara/cloakpivot.git@main",
-    "docopt>=0.6.2"
+  "cloakpivot @ git+https://github.com/austinogilvie/cloakpivot.git@main",
+  "docopt>=0.6.2",
 ]
+
+[tool.setuptools.packages.find]
+# Only include your real package(s); adjust "testcloak*" if your package dir is named differently
+include = ["testcloak*"]
+# Keep these from being treated as packages
+exclude = ["tmp*", "data*"]
